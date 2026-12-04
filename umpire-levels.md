@@ -74,6 +74,19 @@ Certification is checked first, then total matches umpired
 | Saad | Saad (Winter) | Name only — unconfirmed |
 | Bikramjeet Singh | Vikram (Fall) | Same email (signs as "Bikram") |
 
+## Other umpires used this league
+
+Not on any team's submitted umpire list; teams confirmed by the organizer.
+
+| Umpire | Team | First used |
+|---|---|---|
+| Hannan | Independent | Week 1 |
+| Ranuka | NL Lions | Week 1 |
+| Belal | NL Markhors | Week 3 |
+| Hiren | Independent | Week 3 |
+| Hassan Ghafoor | Independent | Week 3 |
+| Hardik | Indian Strikers | Week 3 |
+
 ## Experienced past umpires not on this league's list
 
 Possible neutral umpires if needed:
