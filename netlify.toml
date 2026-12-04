@@ -1,0 +1,7 @@
+# Netlify settings for the Cricket NL dashboard (static site, no build step).
+[build]
+  publish = "."
+  # Skip the Netlify build/deploy when only the live data or notes changed.
+  # The page reads data.json from GitHub directly, so those changes show without a deploy.
+  # (Exit code 0 = skip this build.)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)data.json' ':(exclude)umpire-levels.md' ':(exclude)scripts'"
