@@ -1,9 +1,9 @@
 {
   "_help": "Edit this file to update the dashboard. assignments: match number -> [Umpire 1, Umpire 2] ('' = TBD). registry: each team's named umpires ([] = not submitted).",
-  "lastUpdated": "Dec 4, 2026",
+  "lastUpdated": "Dec 11, 2026",
   "banner": {
-    "title": "Week 4 umpires assigned",
-    "text": "Umpires for Dec 5–6 are set below. Later weeks will appear once availability is collected."
+    "title": "Week 5 umpires assigned",
+    "text": "Umpires for Sun, Dec 13 are set below. Semi-final and Final umpires will appear once availability is collected."
   },
   "registry": [
     {
@@ -135,6 +135,10 @@
     "45": ["Wajid", "Mandy"],
     "46": ["Mothee", "Belal"],
     "47": ["Irtiza Dar", ""],
-    "48": ["Wajid", ""]
+    "48": ["Wajid", ""],
+    "49": ["Sintesh", "Mothee"],
+    "50": ["Jobin Joseph", "Samba"],
+    "51": ["Mothee", "Jobin Joseph"],
+    "52": ["Abhinandan", "Samba"]
   }
 }
