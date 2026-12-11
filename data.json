@@ -1,0 +1,144 @@
+{
+  "_help": "Edit this file to update the dashboard. assignments: match number -> [Umpire 1, Umpire 2] ('' = TBD). registry: each team's named umpires ([] = not submitted).",
+  "lastUpdated": "Dec 11, 2026",
+  "banner": {
+    "title": "Week 5 umpires assigned",
+    "text": "Umpires for Sun, Dec 13 are set below. Semi-final and Final umpires will appear once availability is collected."
+  },
+  "registry": [
+    {
+      "group": "A",
+      "team": "BD Power",
+      "umpires": ["Saad", "Joyel"]
+    },
+    {
+      "group": "A",
+      "team": "NL Wolves",
+      "umpires": ["Aman", "Aryan"]
+    },
+    {
+      "group": "A",
+      "team": "NL Stars",
+      "umpires": ["Irtiza Dar"]
+    },
+    {
+      "group": "A",
+      "team": "Newfoundland Super Kings (NSK)",
+      "umpires": ["Vraj"]
+    },
+    {
+      "group": "A",
+      "team": "Renegades",
+      "umpires": ["Mothee", "Samba"]
+    },
+    {
+      "group": "A",
+      "team": "Indian Strikers",
+      "umpires": ["Rohit", "Abhinandan"]
+    },
+    {
+      "group": "A",
+      "team": "Golden Maples Malayalee CC",
+      "umpires": ["Sintesh Anto", "Blesson"]
+    },
+    {
+      "group": "A",
+      "team": "NL Lions",
+      "umpires": ["Madusanka Bandara", "Gimhana Liyanage"]
+    },
+    {
+      "group": "B",
+      "team": "NL Hunters",
+      "umpires": ["Mandy"]
+    },
+    {
+      "group": "B",
+      "team": "Gladiators",
+      "umpires": ["Abubakar", "Mohad"]
+    },
+    {
+      "group": "B",
+      "team": "Kerala CC",
+      "umpires": ["Midhun Krishnan", "Jobin Joseph"]
+    },
+    {
+      "group": "B",
+      "team": "NL Markhors",
+      "umpires": ["Muhammad Belal"]
+    },
+    {
+      "group": "B",
+      "team": "NL Hurricanes",
+      "umpires": ["Arnab", "Zidan"]
+    },
+    {
+      "group": "B",
+      "team": "Panjab Warriors",
+      "umpires": ["Bikramjeet Singh", "Arsh Gill"]
+    },
+    {
+      "group": "B",
+      "team": "NL Cobras",
+      "umpires": ["Efaz", "Simoon", "Rafid"]
+    },
+    {
+      "group": "B",
+      "team": "NL Eagles",
+      "umpires": ["Wajid", "Nidal"]
+    }
+  ],
+  "assignments": {
+    "1": ["Abhinandan", "Rohit Dandyan"],
+    "2": ["Joel", "Hannan"],
+    "3": ["Joel", "Hannan"],
+    "4": ["Ranuka", "Madhu"],
+    "5": ["Mothee", "Samba"],
+    "6": ["Abhinandan", "Rohit Dandyan"],
+    "7": ["Aman", "Aryan"],
+    "8": ["Wajid", "Irtiza Dar"],
+    "9": ["Mothee", "Samba"],
+    "10": ["Sintesh", "Wajid"],
+    "11": ["Mothee", "Samba"],
+    "12": ["Abhinandan", "Rohit Dandyan"],
+    "13": ["Wajid", "Rohit Dandyan"],
+    "14": ["Abhinandan", "Jobin Joseph"],
+    "15": ["Bikram", "Rohit Dandyan"],
+    "16": ["Mohad Hassan", "Irtiza Dar"],
+    "17": ["Abhinandan", "Rohit Dandyan"],
+    "18": ["Wajid", "Samba"],
+    "19": ["Jobin Joseph", "Samba"],
+    "20": ["Mothee", ""],
+    "21": ["Mothee", "Jobin Joseph"],
+    "22": ["Wajid", "Samba"],
+    "23": ["Wajid", "Jobin Joseph"],
+    "24": ["Irtiza Dar", ""],
+    "25": ["Wajid", "Rohit Dandyan"],
+    "26": ["Abhinandan", "Belal"],
+    "27": ["Mothee", "Hiren"],
+    "28": ["Rohit Dandyan", "Abhinandan"],
+    "29": ["Aman", "Aryan"],
+    "30": ["Wajid", "Samba"],
+    "31": ["Wajid", "Samba"],
+    "32": ["Abhinandan", "Hardik"],
+    "33": ["Mothee", "Belal"],
+    "34": ["Abhinandan", "Jobin Joseph"],
+    "35": ["Mothee", "Belal"],
+    "36": ["Hassan Ghafoor", "Hiren"],
+    "37": ["Wajid", "Sintesh"],
+    "38": ["Mothee", "Samba"],
+    "39": ["Wajid", "Belal"],
+    "40": ["Mothee", "Mandy"],
+    "41": ["Rohit Dandyan", "Abhinandan"],
+    "42": ["Wajid", "Irtiza Dar"],
+    "43": ["Rohit Dandyan", "Khurram"],
+    "44": ["Samba", "Abhinandan"],
+    "45": ["Wajid", "Mandy"],
+    "46": ["Mothee", "Belal"],
+    "47": ["Irtiza Dar", ""],
+    "48": ["Wajid", ""],
+    "49": ["Sintesh", "Mothee"],
+    "50": ["Jobin Joseph", "Samba"],
+    "51": ["Mothee", "Jobin Joseph"],
+    "52": ["Abhinandan", "Samba"]
+  }
+}
