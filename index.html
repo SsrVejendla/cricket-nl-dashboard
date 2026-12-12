@@ -721,18 +721,29 @@ buildDayFilter('assign-filter', 'filterAssign');
 renderSchedule(startDay);
 
 // ── Live data ──
-// Read the latest data.json straight from GitHub (updates show without a Netlify deploy),
-// falling back to the copy deployed with this page.
+// Read the latest data.json from GitHub so updates show without a Netlify deploy.
+// The GitHub API refreshes within about a minute of a merge; raw.githubusercontent.com
+// can serve a copy up to 5 minutes old, so it is only the second choice. The copy
+// deployed with this page is the last resort.
+const REPO = 'SsrVejendla/cricket-nl-dashboard';
 const DATA_SOURCES = [
-  `https://raw.githubusercontent.com/SsrVejendla/cricket-nl-dashboard/main/data.json?v=${Date.now()}`,
-  'data.json',
+  { url: `https://api.github.com/repos/${REPO}/contents/data.json?ref=main&t=${Date.now()}`, api: true },
+  { url: `https://raw.githubusercontent.com/${REPO}/main/data.json?v=${Date.now()}` },
+  { url: 'data.json' },
 ];
 
+function decodeBase64Utf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+
 async function loadData() {
-  for (const url of DATA_SOURCES) {
+  for (const src of DATA_SOURCES) {
     try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (res.ok) return await res.json();
+      const res = await fetch(src.url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      if (src.api) return JSON.parse(decodeBase64Utf8((await res.json()).content));
+      return await res.json();
     } catch (e) {}
   }
   return null;
