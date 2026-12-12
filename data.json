@@ -15,11 +15,10 @@
     "Mohad Hassan": "Gladiators",
     "Ranuka": "NL Lions",
     "Madhu": "NL Lions",
-    "Khurram": "NL Eagles",
     "Hannan": "Independent",
     "Joel": "Independent",
     "Hiren": "Independent",
-    "Hassan Ghafoor": "Independent"
+    "Hassan Ghafoor": "NL Eagles"
   },
   "registry": [
     {
@@ -146,7 +145,7 @@
     "40": ["Mothee", "Mandy"],
     "41": ["Rohit Dandyan", "Abhinandan"],
     "42": ["Wajid", "Irtiza Dar"],
-    "43": ["Rohit Dandyan", "Khurram"],
+    "43": ["Rohit Dandyan", ""],
     "44": ["Samba", "Abhinandan"],
     "45": ["Wajid", "Mandy"],
     "46": ["Mothee", "Belal"],
