@@ -335,58 +335,40 @@
     color: #fff;
   }
 
-  /* Time slot cards */
-  .slot-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 0.75rem;
-    overflow: hidden;
+  /* Umpiring share */
+  .share-note {
+    color: var(--fg-muted);
+    font-size: 0.8rem;
+    margin: 0 0 0.85rem;
   }
-  .slot-header {
+  .share-names { color: var(--fg-muted); font-size: 0.8rem; }
+  .share-names b { color: var(--fg); font-weight: 600; }
+  .share-bar-cell { min-width: 140px; }
+  .share-bar {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.6rem 0.85rem;
-    background: var(--accent-light);
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent);
+    gap: 0.5rem;
   }
-  .slot-header .time-label {
+  .share-bar .track {
+    flex: 1;
+    background: var(--border);
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .share-bar .fill {
+    height: 100%;
+    border-radius: 100px;
+    background: var(--accent);
+  }
+  .share-bar .pct {
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
+    min-width: 3em;
+    text-align: right;
   }
-  .slot-courts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-  }
-  .slot-court {
-    padding: 0.6rem 0.85rem;
-    font-size: 0.82rem;
-    min-width: 0;
-  }
-  .slot-court + .slot-court {
-    border-left: 1px solid var(--border);
-  }
-  .slot-court .court-label {
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.25rem;
-  }
-  .slot-court.c1 .court-label { color: var(--court1); }
-  .slot-court.c2 .court-label { color: var(--court2); }
-  .slot-court .vs {
-    color: var(--fg-muted);
-    font-size: 0.72rem;
-    font-weight: 400;
-  }
-  .slot-court .team-name {
-    font-weight: 600;
-    word-break: break-word;
-  }
+  .data-table tbody tr.share-zero td { color: var(--danger); }
+  .data-table tbody tr.share-independent td { color: var(--fg-muted); font-style: italic; }
 
   /* Assignments */
   .pending-notice {
@@ -454,8 +436,6 @@
     .summary-grid { grid-template-columns: repeat(2, 1fr); }
     .stat-card .number { font-size: 1.4rem; }
     .header h1 { font-size: 1.25rem; }
-    .slot-courts { grid-template-columns: 1fr; }
-    .slot-court + .slot-court { border-left: none; border-top: 1px solid var(--border); }
     .tab-btn { padding: 0.6rem 0.7rem; font-size: 0.75rem; }
   }
 </style>
@@ -469,7 +449,7 @@
 <div class="tabs" role="tablist">
   <button class="tab-btn active" onclick="showTab('overview')" role="tab">Umpire Status<span id="missing-badge"></span></button>
   <button class="tab-btn" onclick="showTab('schedule')" role="tab">Match Schedule <span class="badge">59</span></button>
-  <button class="tab-btn" onclick="showTab('slots')" role="tab">Time Slots <span class="badge">30</span></button>
+  <button class="tab-btn" onclick="showTab('share')" role="tab">Umpiring Share</button>
   <button class="tab-btn" onclick="showTab('assignments')" role="tab">Assignments</button>
 </div>
 
@@ -526,12 +506,18 @@
 </div>
 </div>
 
-<!-- ═══════════════ TAB 3: TIME SLOTS ═══════════════ -->
-<div id="tab-slots" class="tab-panel">
+<!-- ═══════════════ TAB 3: UMPIRING SHARE ═══════════════ -->
+<div id="tab-share" class="tab-panel">
 
-<div class="week-filter" id="slots-filter"></div>
+<h2 class="section-title">Umpiring Duties by Team</h2>
+<p class="share-note" id="share-note"></p>
 
-<div id="slots-container"></div>
+<div style="overflow-x:auto">
+<table class="data-table">
+  <thead><tr><th>Team</th><th>Umpires (duties)</th><th style="text-align:center">Duties</th><th>% of matches</th></tr></thead>
+  <tbody id="share-body"></tbody>
+</table>
+</div>
 </div>
 
 <!-- ═══════════════ TAB 4: ASSIGNMENTS ═══════════════ -->
@@ -644,43 +630,6 @@ function filterSchedule(day, btn) {
   renderSchedule(day);
 }
 
-function renderSlots(filter) {
-  const container = document.getElementById('slots-container');
-  container.innerHTML = '';
-  const grouped = {};
-  matches.forEach(m => {
-    const key = m[6] + '|' + m[7];
-    if (!grouped[key]) grouped[key] = { date: m[6], time: m[7], c1: null, c2: null };
-    if (m[8] === 'Court 1') grouped[key].c1 = m;
-    else grouped[key].c2 = m;
-  });
-
-  Object.values(grouped).forEach(slot => {
-    if (slot.date !== filter) return;
-    const card = document.createElement('div');
-    card.className = 'slot-card';
-
-    let c1Html = '<div class="slot-court c1"><div class="court-label">Court 1</div>&mdash;</div>';
-    let c2Html = '<div class="slot-court c2"><div class="court-label">Court 2</div>&mdash;</div>';
-
-    if (slot.c1) {
-      c1Html = `<div class="slot-court c1"><div class="court-label">Court 1</div><span class="team-name">${slot.c1[4]}</span> <span class="vs">vs</span> <span class="team-name">${slot.c1[5]}</span></div>`;
-    }
-    if (slot.c2) {
-      c2Html = `<div class="slot-court c2"><div class="court-label">Court 2</div><span class="team-name">${slot.c2[4]}</span> <span class="vs">vs</span> <span class="team-name">${slot.c2[5]}</span></div>`;
-    }
-
-    card.innerHTML = `<div class="slot-header"><span>${slot.date}</span><span class="time-label">${slot.time}</span></div><div class="slot-courts">${c1Html}${c2Html}</div>`;
-    container.appendChild(card);
-  });
-}
-
-function filterSlots(day, btn) {
-  document.querySelectorAll('#slots-filter .week-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderSlots(day);
-}
-
 // Umpires, assignments and banner live in data.json (loaded below), so they can be
 // updated on GitHub without redeploying this page.
 let assignments = {};
@@ -767,11 +716,9 @@ function buildDayFilter(containerId, handlerName) {
   });
 }
 buildDayFilter('schedule-filter', 'filterSchedule');
-buildDayFilter('slots-filter', 'filterSlots');
 buildDayFilter('assign-filter', 'filterAssign');
 
 renderSchedule(startDay);
-renderSlots(startDay);
 
 // ── Live data ──
 // Read the latest data.json straight from GitHub (updates show without a Netlify deploy),
@@ -818,6 +765,48 @@ function renderStatus(registry) {
   }).join('');
 }
 
+// Each team's share of umpiring duties: every umpire named on a match counts as one duty
+// for their team, out of the matches that have umpires assigned so far.
+function renderShare(registry, aliases) {
+  const teamOf = { ...aliases };
+  registry.forEach(t => t.umpires.forEach(u => { if (!(u in teamOf)) teamOf[u] = t.team; }));
+
+  const covered = matches.filter(m => (assignments[m[0]] || []).some(Boolean));
+  const rows = {};
+  registry.forEach(t => { rows[t.team] = { team: t.team, duties: 0, people: {} }; });
+  const unknown = [];
+
+  covered.forEach(m => {
+    (assignments[m[0]] || []).filter(Boolean).forEach(name => {
+      let team = teamOf[name];
+      if (!team) { team = 'Team not recorded'; if (!unknown.includes(name)) unknown.push(name); }
+      if (!rows[team]) rows[team] = { team, duties: 0, people: {} };
+      rows[team].duties++;
+      rows[team].people[name] = (rows[team].people[name] || 0) + 1;
+    });
+  });
+
+  const n = covered.length;
+  const last = covered.length ? covered[covered.length - 1][6] : '';
+  document.getElementById('share-note').textContent = n
+    ? `Out of ${n} matches with umpires assigned so far (up to ${last}). Each umpire named on a match counts as one duty for their team, so two umpires from the same team on one match count as two. Every match has two umpires, so the percentages add up to about 200%.`
+    : 'No umpires have been assigned yet.';
+
+  const isTeam = r => r.team !== 'Independent' && r.team !== 'Team not recorded';
+  const list = Object.values(rows).sort((a, b) =>
+    (isTeam(b) - isTeam(a)) || (b.duties - a.duties) || a.team.localeCompare(b.team));
+
+  document.getElementById('share-body').innerHTML = list.map(r => {
+    const pct = n ? Math.round((r.duties / n) * 100) : 0;
+    const people = Object.entries(r.people).sort((a, b) => b[1] - a[1])
+      .map(([name, c]) => `<b>${esc(name)}</b> ${c}`).join(', ') || '&mdash;';
+    const cls = !isTeam(r) ? 'share-independent' : r.duties === 0 ? 'share-zero' : '';
+    return `<tr class="${cls}"><td style="font-weight:600">${esc(r.team)}</td><td class="share-names">${people}</td>` +
+      `<td style="text-align:center;font-weight:700">${r.duties}</td>` +
+      `<td class="share-bar-cell"><div class="share-bar"><div class="track"><div class="fill" style="width:${Math.min(pct, 100)}%"></div></div><span class="pct">${pct}%</span></div></td></tr>`;
+  }).join('');
+}
+
 function currentAssignDay() {
   const active = document.querySelector('#assign-filter .week-btn.active');
   return active ? active.textContent : startDay;
@@ -835,6 +824,7 @@ loadData().then(data => {
   document.getElementById('banner-text').textContent = data.banner?.text || '';
   document.getElementById('last-updated').textContent = data.lastUpdated || '';
   renderStatus(data.registry || []);
+  renderShare(data.registry || [], data.umpireTeams || {});
   renderAssignPreview(currentAssignDay());
 });
 

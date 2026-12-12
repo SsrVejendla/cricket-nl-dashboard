@@ -1,9 +1,25 @@
 {
   "_help": "Edit this file to update the dashboard. assignments: match number -> [Umpire 1, Umpire 2] ('' = TBD). registry: each team's named umpires ([] = not submitted).",
-  "lastUpdated": "Dec 11, 2026",
+  "lastUpdated": "Dec 12, 2026",
   "banner": {
     "title": "Week 5 umpires assigned",
     "text": "Umpires for Sun, Dec 13 are set below. Semi-final and Final umpires will appear once availability is collected."
+  },
+  "umpireTeams": {
+    "_help": "Names used in assignments that differ from the registry, mapped to their team (or Independent). Used for the Umpiring Share tab.",
+    "Rohit Dandyan": "Indian Strikers",
+    "Hardik": "Indian Strikers",
+    "Sintesh": "Golden Maples Malayalee CC",
+    "Belal": "NL Markhors",
+    "Bikram": "Panjab Warriors",
+    "Mohad Hassan": "Gladiators",
+    "Ranuka": "NL Lions",
+    "Madhu": "NL Lions",
+    "Khurram": "NL Eagles",
+    "Hannan": "Independent",
+    "Joel": "Independent",
+    "Hiren": "Independent",
+    "Hassan Ghafoor": "Independent"
   },
   "registry": [
     {
