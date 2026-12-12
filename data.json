@@ -15,6 +15,8 @@
     "Ranuka": "NL Lions",
     "Madhu": "NL Lions",
     "Hannan": "Independent",
+    "Joel": "Independent",
+    "Fahad": "NL Cobras",
     "Hassan Ghafoor": "NL Eagles"
   },
   "registry": [
@@ -101,9 +103,9 @@
   ],
   "assignments": {
     "1": ["Abhinandan", "Rohit Dandyan"],
-    "2": ["Hannan", ""],
+    "2": ["Joel", "Hannan"],
     "3": ["Madhu", "Ranuka"],
-    "4": ["Hannan", ""],
+    "4": ["Joel", "Hannan"],
     "5": ["Mothee", "Samba"],
     "6": ["Abhinandan", "Rohit Dandyan"],
     "7": ["Aman", "Aryan"],
@@ -146,8 +148,8 @@
     "44": ["Irtiza Dar", "Fahad"],
     "45": ["Wajid", "Mandy"],
     "46": ["Mothee", "Belal"],
-    "47": ["Irtiza Dar", "Lovi"],
-    "48": ["Wajid", "Bikram"],
+    "47": ["Wajid", "Bikram"],
+    "48": ["Irtiza Dar", "Lovi"],
     "49": ["Sintesh", "Mothee"],
     "50": ["Jobin Joseph", "Samba"],
     "51": ["Mothee", "Jobin Joseph"],
