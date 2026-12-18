@@ -1,9 +1,9 @@
 {
   "_help": "Edit this file to update the dashboard. assignments: match number -> [Umpire 1, Umpire 2] ('' = TBD). registry: each team's named umpires ([] = not submitted).",
-  "lastUpdated": "Dec 14, 2026",
+  "lastUpdated": "Dec 18, 2026",
   "banner": {
-    "title": "Week 5 umpires assigned",
-    "text": "Umpires for Sun, Dec 13 are set below. Semi-final and Final umpires will appear once availability is collected."
+    "title": "Week 6 umpires assigned",
+    "text": "Umpires for Sat, Dec 19, including the semi-finals and the Final, are set below."
   },
   "umpireTeams": {
     "_help": "Names used in assignments that differ from the registry, mapped to their team (or Independent). Used for the Umpiring Share tab.",
@@ -18,6 +18,7 @@
     "Joel": "Independent",
     "Fahad": "NL Cobras",
     "Golam": "NL Cobras",
+    "Akash Singh": "NL Wolves",
     "Lovi": "NL Stars",
     "Hassan Ghafoor": "NL Eagles"
   },
@@ -155,6 +156,13 @@
     "49": ["Sintesh", "Mothee"],
     "50": ["Samba", ""],
     "51": ["Mothee", "Rohit Dandyan"],
-    "52": ["Abhinandan", "Samba"]
+    "52": ["Abhinandan", "Samba"],
+    "53": ["Mothee", "Ranuka"],
+    "54": ["Wajid", ""],
+    "55": ["Ranuka", "Akash Singh"],
+    "56": ["Wajid", "Belal"],
+    "57": ["Belal", "Mandy"],
+    "58": ["Samba", ""],
+    "59": ["Mandy", "Samba"]
   }
 }
