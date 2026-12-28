@@ -1,9 +1,9 @@
 {
   "_help": "Edit this file to update the dashboard. assignments: match number -> [Umpire 1, Umpire 2] ('' = TBD). registry: each team's named umpires ([] = not submitted).",
-  "lastUpdated": "Dec 18, 2026",
+  "lastUpdated": "Dec 28, 2026",
   "banner": {
-    "title": "Week 6 umpires assigned",
-    "text": "Umpires for Sat, Dec 19, including the semi-finals and the Final, are set below."
+    "title": "Fall League 2026 complete",
+    "text": "All 59 matches are done. Umpires below match the final CricClubs record."
   },
   "umpireTeams": {
     "_help": "Names used in assignments that differ from the registry, mapped to their team (or Independent). Used for the Umpiring Share tab.",
@@ -157,12 +157,12 @@
     "50": ["Samba", ""],
     "51": ["Mothee", "Rohit Dandyan"],
     "52": ["Abhinandan", "Samba"],
-    "53": ["Mothee", "Ranuka"],
-    "54": ["Wajid", ""],
-    "55": ["Ranuka", "Akash Singh"],
-    "56": ["Wajid", "Belal"],
+    "53": ["Mothee", "Rohit Dandyan"],
+    "54": ["Ranuka", "Abhinandan"],
+    "55": ["Abhinandan", "Akash Singh"],
+    "56": ["Ranuka", "Belal"],
     "57": ["Belal", "Mandy"],
-    "58": ["Samba", ""],
+    "58": ["Samba", "Mothee"],
     "59": ["Mandy", "Samba"]
   }
 }
